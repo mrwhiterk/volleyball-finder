@@ -10,9 +10,15 @@ import { AddNewEventModal } from '../add-new-event-modal/add-new-event-modal';
 })
 export class EventCard {
 
-showEventModel() {
-  console.log("event modal")
-}
+  handleCloseModal() {
+    this.isModalOpen = false;
+  }
+
+  isModalOpen = false;
+
+  showEventModel() {
+    this.isModalOpen = true;
+  }
 
 events: VolleyballEvent[] = [
   {

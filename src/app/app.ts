@@ -5,7 +5,7 @@ import { EventCard } from './event-card/event-card';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, EventCard],
+  imports: [ Header, EventCard],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
