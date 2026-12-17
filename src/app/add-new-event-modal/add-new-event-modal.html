@@ -4,18 +4,65 @@
       <div class="modal-dialog" role="document">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title">Modal title</h5>
+            <h5 class="modal-title">Add New Event</h5>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="onCloseModal()">
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
           <div class="modal-body">
-            <p>Modal body text goes here.</p>
+            <form #myForm="ngForm" (ngSubmit)="onSubmit(myForm.value)">
+              <div class="mb-3">
+                <label for="eventNameInput" class="form-label">Event Name</label>
+                <input 
+                  type="text" 
+                  id="eventNameInput" 
+                  class="form-control" 
+                  name="eventName" 
+                  ngModel 
+                  placeholder="Enter event name" />
+              </div>
+
+              <div class="mb-3">
+                <label for="emailInput" class="form-label">Location</label>
+                <input 
+                  type="text" 
+                  id="locationInput" 
+                  class="form-control" 
+                  name="location" 
+                  ngModel 
+                  placeholder="Enter location" />
+              </div>
+
+              <div class="mb-3">
+                <label for="dateInput" class="form-label">Date</label>
+                <input 
+                  type="date" 
+                  id="dateInput" 
+                  class="form-control" 
+                  name="date" 
+                  ngModel />
+              </div>
+
+              <div class="mb-3">
+                <label for="descriptionInput" class="form-label">Details</label>
+                <textarea 
+                  class="form-control" 
+                  id="descriptionInput" 
+                  name="description" 
+                  ngModel 
+                  rows="3"></textarea>
+              </div>
+
+              <!-- <button type="submit" class="btn btn-primary">Submit</button> -->
+              <div class="d-flex justify-content-between">
+                <button type="submit" class="btn btn-primary">Submit</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="onCloseModal()">Close</button>
+              </div> 
+            </form>
           </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-primary" >Save changes</button>
-            <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="onCloseModal()">Close</button>
-          </div>
+          <!-- <div class="modal-footer">
+            
+          </div> -->
         </div>
       </div>
     </div>
